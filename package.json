@@ -1,0 +1,47 @@
+{
+  "name": "pearlpal",
+  "version": "1.0.0",
+  "description": "PearlPal - MCSR Ranked stats",
+  "main": "main.cjs",
+  "author": "PearlPal",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.pearlpal.desktop",
+    "productName": "PearlPal",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PearlPal"
+    },
+    "portable": {
+      "artifactName": "PearlPal-Portable-${version}.${ext}"
+    }
+  }
+}
