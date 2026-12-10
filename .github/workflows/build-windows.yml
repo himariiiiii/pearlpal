@@ -12,7 +12,7 @@ on:
       - ".github/workflows/build-windows.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -34,7 +34,7 @@ jobs:
       - name: Build installer and portable EXE
         run: npm run dist -- --publish never
 
-      - name: Upload EXE files
+      - name: Upload EXE files as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: PearlPal-Windows
@@ -42,3 +42,17 @@ jobs:
             dist/*.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish PearlPal release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app
+          name: PearlPal 1.0.0
+          body: |
+            PearlPal for Windows.
+
+            - PearlPal Setup 1.0.0.exe — installer
+            - PearlPal-Portable-1.0.0.exe — portable version
+          files: dist/*.exe
+          fail_on_unmatched_files: true
+          overwrite_files: true
